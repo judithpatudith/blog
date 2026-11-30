@@ -7,7 +7,7 @@
         "enableSourceMap" hugo.IsDevelopment
         "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
         "targetPath" "theme/hugo-lofi-theme/css/rye/BetterLinkStyle.css"
-        "transpiler" "libsass"
+        "transpiler" "dartsass"
         "vars" site.Params.styles
         "includePaths" (slice "scss/rye-styling/")
     }}
@@ -45,7 +45,7 @@
     "enableSourceMap" hugo.IsDevelopment
     "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
     "targetPath" "theme/hugo-lofi-theme/css/rye/ProductionStyling.css"
-    "transpiler" "libsass"
+    "transpiler" "dartsass"
     "vars" site.Params.styles
     "includePaths" (slice "assets/scss")
   }}
@@ -63,7 +63,7 @@
     "enableSourceMap" hugo.IsDevelopment
     "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
     "targetPath" "theme/hugo-lofi-theme/css/rye/MainStyling.css"
-    "transpiler" "libsass"
+    "transpiler" "dartsass"
     "vars" site.Params.styles
     "includePaths" (slice "assets/scss")
   }}
