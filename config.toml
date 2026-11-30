@@ -31,5 +31,5 @@ theme = "loficode"
 
 [[menu.main]]
   name = "Curriculum vitae"
-  url = "/about/"
+  url = "/cv/"
   weight = 20
