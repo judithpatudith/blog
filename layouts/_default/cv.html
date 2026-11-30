@@ -1,15 +1,16 @@
 {{ define "main" }}
 <div class="container">
   <h1 class="section-title">{{ .Title }}</h1>
-  {{ with .Params.pdf }}
-  <p><a href="{{ . | relURL }}" download>Download the PDF</a></p>
+  {{ with resources.Get .Params.pdf }}
+  {{ $pdf := . | fingerprint "md5" }}
+  <p><a href="{{ $pdf.RelPermalink }}" download>Download the PDF</a></p>
   <object
-    data="{{ . | relURL }}"
+    data="{{ $pdf.RelPermalink }}"
     type="application/pdf"
     style="width: 100%; height: 90vh; min-height: 800px; border: 0;"
     aria-label="Curriculum vitae"
   >
-    <p>Your browser cannot display the PDF here. <a href="{{ . | relURL }}">Open or download it</a>.</p>
+    <p>Your browser cannot display the PDF here. <a href="{{ $pdf.RelPermalink }}">Open or download it</a>.</p>
   </object>
   {{ end }}
 </div>
