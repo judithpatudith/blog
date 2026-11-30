@@ -48,6 +48,14 @@
         }
     }
 
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: -4px -4px -8px -4px;
+    }
+
     &:hover {
         @include iconhover();
     }
