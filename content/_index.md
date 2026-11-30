@@ -1,7 +1,7 @@
 ---
 title: ""
 featured_image: 'images/orangepeel.jpg'
-description: "I'm learning about counseling. Learn with me 💕"
+description: "I'm learning about counseling. Learn with me 💖"
 ---
 
 # Built by humans, still confusing

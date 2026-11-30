@@ -5,7 +5,7 @@ theme = "loficode"
 
 [params]
   description = "Why does it work like that?"
-  tagline = "I'm learning about counseling. Learn with me 💕"
+  tagline = "I'm learning about counseling.  \nLearn with me 💖"
   favicon = "Hi_profile.png"
 
   [params.customization]
