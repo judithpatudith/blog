@@ -1,0 +1,36 @@
+<!-- OpenGraph Meta Tags -->
+<!-- Copyright 2025 Rye (itsrye.dev). Licensed under Apache 2.0 -->
+{{ if not .Site.Params.socialPreview.disableDynamicGeneration }}
+{{ partial "og-image-generator.html" . }}
+{{ end }}
+<meta
+  property="og:title"
+  content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }}{{ end }}"
+  />
+<meta
+  property="og:description"
+  content="{{ if .Description }}{{ .Description | truncate 160 | safeHTML }}{{ else if .IsHome }}{{ .Site.Params.description | truncate 160 | safeHTML }}{{ else }}{{ .Summary | truncate 160 | safeHTML }}{{ end }}"
+  />
+<meta
+  property="og:type"
+  content="{{ if .IsPage }}article{{ else }}website{{ end }}"
+  />
+<meta 
+  property="og:url" 
+  content="{{ .Permalink }}" 
+  />
+<meta 
+  property="og:site_name" 
+  content="{{ .Site.Title }}" 
+  />
+{{ with .Params.featuredImage }}
+<meta
+  property="og:image"
+  content="{{ . | absURL }}"
+/>
+{{ else with resources.GetMatch .Site.Params.socialPreview.defaultFeaturedImage }}
+<meta
+  property="og:image"
+  content="{{ .Site.Params.socialPreview.defaultFeaturedImage | absURL }}"
+/>
+{{ end }}

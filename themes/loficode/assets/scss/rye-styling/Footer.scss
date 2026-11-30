@@ -1,0 +1,76 @@
+/* Dark lofi with semi-transparent background and gradient links */
+// Copyright 2025 Rye (itsrye.dev)
+@import 'mixins/PrettyLinks';
+@import 'gradientShift';
+@import 'mixins/card';
+
+@mixin foobar {
+    .footer-bar {
+        justify-self: center;
+        width: fit-content;
+        height: fit-content;
+        display: grid;
+        display: -ms-grid;
+
+        #footer-rss {
+            grid-row: 1;
+            grid-column: 2;
+        }
+
+        #footer-tags {
+            grid-row: 1;
+            grid-column: 1;
+        }
+
+        #footer-qr-code {
+            grid-row: 1;
+            grid-column: 3;
+        }
+
+        #footer-citation {
+            grid-row: 1;
+            grid-column: 4;
+        }
+    }
+}
+
+@scope {
+    :scope {
+        position: absolute;
+        width: 100%;
+        @include card();
+
+        a {
+            @include PrettyLink;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        @include foobar();
+
+        i {
+            vertical-align: middle;
+            margin: 0 0.2em;
+            /* subtle glow */
+            filter: drop-shadow(0 0 2px rgba(0, 255, 255, 0.3));
+        }
+
+        p {
+            margin: 0;
+            /* slightly faded for lofi effect */
+            opacity: 0.95;
+        }
+
+        .rye-tags-wrapper {
+            margin-top: 0.5rem;
+            border: none;
+        }
+
+        .rye-icon {
+            color: var(--accent-primary);
+            margin-right: 0.3rem;
+        }
+    }
+}

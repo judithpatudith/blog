@@ -1,0 +1,6 @@
+@import 'commons';
+
+@mixin roboto-condensed-font{
+    font-family: 'Roboto Condensed', $sansSerifFontFamily, sans-serif;
+    font-weight: 300;
+}
