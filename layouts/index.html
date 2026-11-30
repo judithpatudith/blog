@@ -1,6 +1,8 @@
 {{ define "main" }}
 <style>
   .tagline-emoji { font-style: normal; display: inline-block; }
+  .home-description { max-width: 640px; margin: 0 auto 2.5rem; text-align: center; font-size: 1.05rem; line-height: 1.7; color: var(--text-primary); }
+  .home-description p { margin: 0 0 1rem; }
 </style>
 <div class="container">
   <div class="author-profile-section">
@@ -16,6 +18,10 @@
       {{ partial "social-links.html" . }}
     </div>
   </div>
+
+  {{ with .Content }}
+  <div class="home-description">{{ . }}</div>
+  {{ end }}
 
   <div class="filter-section">
     <div class="filter-tags">
