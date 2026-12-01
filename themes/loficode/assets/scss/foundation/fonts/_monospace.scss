@@ -1,0 +1,31 @@
+// Monospace Font
+
+@import 'commons';
+
+$monospaceDefaultWeight: 400;
+$monospaceBoldWeight: 600;
+
+@mixin monospace-font {
+    font-weight: $monospaceDefaultWeight;
+    font-family: 'JetBrains Mono', 'Orbitron', monospace;;
+    @media(prefers-reduced-data: reduce){
+        font-family: monospace;
+    }
+    @media(prefers-reduced-data: no-preference){
+        font-family: 'JetBrains Mono', 'Orbitron', monospace;
+    }
+    @media(prefers-contrast: more){
+        filter: contrast(200%);
+    }
+}
+
+@mixin orbitron-font {
+    font-weight: $monospaceDefaultWeight;
+    font-family: 'Orbitron','JetBrains Mono', 'Noto Color Emoji', monospace;
+    @media(prefers-reduced-data: no-preference){
+        font-family: 'Orbitron','JetBrains Mono', 'Noto Color Emoji', monospace;
+    }
+    @media(prefers-reduced-data: reduce){
+        font-family: monospace;
+    }
+}

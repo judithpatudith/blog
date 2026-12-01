@@ -1,0 +1,35 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>
+  {{ if .IsHome }}{{ .Site.Title }} - {{ .Site.Params.tagline }}{{ else }}{{
+  .Title }} - {{ .Site.Title }}{{ end }}
+</title>
+
+{{ partial "head/includes.html" . }}
+
+<!-- Styles -->
+
+{{ with resources.Get "css/style.css" }}
+{{ with . | fingerprint }}
+{{ with resources.Copy "theme/hugo-lofi-theme/css/style.css" . | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{ end }}
+{{ end }}
+{{ end }}
+
+<!-- Keyboard Navigation -->
+{{ partial "keyboard-navigation-include.html" . }}
+
+<!-- Rye's Styling -->
+{{ partial "rye-styling.html" . }}
+
+<!-- RSS -->
+{{ range .AlternativeOutputFormats -}}
+<link
+  rel="{{ .Rel }}"
+  type="{{ .MediaType.Type }}"
+  href="{{ .RelPermalink | safeURL }}"
+/>
+{{ end -}}
+
+{{ partial "head/rsl-include.html" . }}

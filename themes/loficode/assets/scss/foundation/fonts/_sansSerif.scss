@@ -1,0 +1,12 @@
+// Sans-Serif Font
+
+@import 'commons';
+
+@mixin sansserif-font{
+    font-family: $sansSerifFontFamily;
+    font-weight: 300;
+}
+
+@mixin inter-font{
+    font-family: 'Inter', 'Advent Pro', Arial, Helvetica, sans-serif;
+}

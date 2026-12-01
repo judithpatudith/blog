@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html 
+    lang="{{ .Site.LanguageCode }}" 
+    data-theme="light" 
+    data-sub-theme="{{ .Site.Params.customization.SubTheme | default "lofi" }}" 
+    {{ if .Site.Params.customization.Minimalist }} data-minimum-styling="true"{{ end }}
+    {{ with .GitInfo }} data-git-enabled="true" data-git-commit-hash="{{ .Hash }}" {{ if and .AuthorName $.Site.Params.customization.publishGitAuthorName }} data-git-author="{{ .AuthorName }}"{{end}}{{ end }}
+    >
+<head>
+    {{ partial "head.html" . }}
+</head>
+<body>
+    {{ if not .IsHome }}
+    <div role="progressbar" class="reading-progress"></div>
+    {{ end }}
+
+    {{ if not (eq .Type "posts") }}
+    {{ partial "header.html" . }}
+    {{ end }}
+
+    <main>
+        {{ block "main" . }}{{ end }}
+    </main>
+
+    {{ if not (eq .Type "posts") }}
+    {{ partial "generator-notice.html" . }}
+    {{ partial "footer.html" . }}
+    {{ partial "ambient-bar.html" . }}
+    {{ end }}
+
+    {{ with resources.Get "scripts/main.js" }}
+    {{ with . | fingerprint }}
+    {{ with resources.Copy "theme/hugo-lofi-theme/js/main.js" . | fingerprint }}
+    <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous"></script>
+    {{ end }}
+    {{ end }}
+    {{ end }}
+
+    {{ partial "footer.html" . }}
+</body>
+</html>

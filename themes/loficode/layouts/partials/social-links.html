@@ -1,0 +1,81 @@
+<!-- author: Rye (itsrye.dev), licensed under Apache 2.0 -->
+{{ $icons := dict
+    "github"    (dict "icon" "fab fa-github"    "title" "GitHub"    "img" "")
+    "twitter"   (dict "icon" "fab fa-twitter"   "title" "Twitter" "img" "")
+    "linkedin"  (dict "icon" "fab fa-linkedin"  "title" "LinkedIn"  "img" "")
+    "email"     (dict "icon" "fas fa-envelope"  "title" "Email"     "img" "")
+    "mastodon"  (dict "icon" "fab fa-mastodon"  "title" "Mastodon"  "img" "")
+    "youtube"   (dict "icon" "fab fa-youtube"   "title" "YouTube"   "img" "")
+    "instagram" (dict "icon" "fab fa-instagram" "title" "Instagram" "img" "")
+    "facebook"  (dict "icon" "fab fa-facebook"  "title" "Facebook"  "img" "")
+    "xing"      (dict "icon" "fab fa-xing"      "title" "Xing"      "img" "")
+    "reddit"    (dict "icon" "fab fa-reddit"    "title" "Reddit"    "img" "")
+    "twitch"    (dict "icon" "fab fa-twitch"    "title" "Twitch"    "img" "")
+    "discord"   (dict "icon" "fab fa-discord"   "title" "Discord"   "img" "")
+    "patreon"  (dict "icon" "fab fa-patreon"  "title" "Patreon"  "img" "")
+    "buymeacoffee"  (dict "icon" "fas fa-mug-hot"  "title" "Buy Me a Coffee"  "img" "")
+    "paypal"  (dict "icon" "fab fa-paypal"  "title" "PayPal"  "img" "")
+    "spotify"  (dict "icon" "fab fa-spotify"  "title" "Spotify"  "img" "")
+    "tiktok"  (dict "icon" "fab fa-tiktok"  "title" "TikTok"  "img" "")
+    "rss"  (dict "icon" "fas fa-rss"  "title" "RSS"  "img" "")
+    "gitlab"    (dict "icon" "fab fa-gitlab"    "title" "GitLab"    "img" "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg")
+    "bitbucket" (dict "icon" "fab fa-bitbucket" "title" "Bitbucket" "img" "")
+    "codepen"   (dict "icon" "fab fa-codepen"   "title" "CodePen"   "img" "")
+    "stackoverflow"   (dict "icon" "fab fa-stack-overflow"   "title" "Stack Overflow"   "img" "")
+    "medium"   (dict "icon" "fab fa-medium"   "title" "Medium"   "img" "")
+    "devto"   (dict "icon" "fab fa-dev"   "title" "Dev.to"   "img" "")
+    "goodreads"   (dict "icon" "fab fa-goodreads"   "title" "Goodreads"   "img" "")
+    "telegram"   (dict "icon" "fab fa-telegram"   "title" "Telegram"   "img" "")
+    "whatsapp"   (dict "icon" "fab fa-whatsapp"   "title" "WhatsApp"   "img" "")
+    "gitpod"   (dict "icon" "fab fa-gitpod"   "title" "Gitpod"   "img" "")
+    "git"  (dict "icon" "devicon-git-plain colored"  "title" "Git"  "img" "")
+    "gitea"  (dict "icon" ""  "title" "Gitea"  "img" "https://upload.wikimedia.org/wikipedia/commons/b/bb/Gitea_Logo.svg")
+
+}}
+
+{{ range $name, $url := .Site.Params.Social }}
+{{ $data := index $icons $name }}
+{{ if $data }}
+{{ $href := $url }}
+{{ if eq $name "email" }}
+{{ $href = printf "mailto:%s" $url }}
+{{ end }}
+
+<a href="{{ $href }}" target="_blank" rel="me" class="social-link social-link-{{ $data.title }}" title="{{ $data.title }}">
+    {{ if ne $data.img "" }}
+    <img 
+        src="{{ $data.img }}" 
+        alt="{{ $data.title }}" 
+        aria-label="{{ $data.title }}"
+        class="social-icon-img" 
+    />
+    {{ else }}
+    <i 
+        class="{{ $data.icon }} social-icon"
+        aria-label="{{ $data.title }}"
+    >
+    </i>
+    {{ end }}
+</a>
+{{ end }}
+{{ end }}
+
+{{ with resources.Get "scss/rye-styling/SocialLinks.scss" }}
+  {{ $opts := dict
+    "enableSourceMap" hugo.IsDevelopment
+    "outputStyle" (cond hugo.IsDevelopment "expanded" "compressed")
+    "targetPath" "theme/hugo-lofi-theme/css/rye/SocialLinks.css"
+    "transpiler" "dartsass"
+    "vars" site.Params.styles
+    "includePaths" (slice "assets/scss")
+  }}
+  {{ with . | toCSS $opts }}
+    {{ if hugo.IsDevelopment }}
+      <link rel="stylesheet" as="style" blocking="none" fetchpriority="low" href="{{ .RelPermalink }}">
+    {{ else }}
+      {{ with . | fingerprint }}
+        <link rel="stylesheet" as="style" blocking="none" fetchpriority="low" href="{{ .Permalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}

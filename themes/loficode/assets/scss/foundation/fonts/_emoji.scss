@@ -1,0 +1,24 @@
+@import 'commons';
+
+@mixin noncolor-emoji-font {
+    font-family: 'Noto Emoji', 'Noto Color Emoji', sans-serif;
+    @media(prefers-reduced-data: reduce){
+        font-family: sans-serif;
+    }
+    @media(prefers-reduced-data: no-preference){
+        font-family: 'Noto Emoji', 'Noto Color Emoji', sans-serif;
+        font-weight: 500;
+    }
+}
+
+@mixin color-emoji-font {
+    font-family: 'Noto Color Emoji', 'Noto Emoji', sans-serif;
+    @media(prefers-reduced-data: reduce) {
+        font-family: sans-serif;
+    }
+
+    @media(prefers-reduced-data: no-preference) {
+        font-family: 'Noto Color Emoji', 'Noto Emoji', sans-serif;
+        font-weight: 400;
+    }
+}

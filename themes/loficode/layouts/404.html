@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404: Coffee Break Gone Wrong | {{ .Site.Title }}</title>
+    <meta name="description" content="Page not found - Lost in the code matrix">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {{ partial "404-includes.html" . }}
+    <style>
+        .result-title {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .result-excerpt {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .no-results {
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    {{ partial "widgets/floating-theme-toggle.html" . }}
+
+    <!-- Matrix Rain Background -->
+    <div class="matrix-rain" id="matrixRain"></div>
+
+    <!-- CRT Container -->
+    <div class="crt-container">
+        <div class="error-container">
+            <!-- Glitchy Coffee Cup -->
+            <div class="coffee-glitch">☕💥</div>
+
+            <!-- Error Code -->
+            <div class="error-code">404</div>
+
+            <!-- Error Title -->
+            <h1 class="error-title" lang="en">Coffee Break Gone Wrong</h1>
+
+            <!-- Rotating Error Messages -->
+            <div class="error-message" aria-live="polite">
+                <div class="rotating-message" lang="en">This page is debugging itself in another dimension...</div>
+                <div class="rotating-message" lang="en">404: Page went for coffee and never came back ☕</div>
+                <div class="rotating-message" lang="en">Error: Page.exe has stopped working (probably needs more caffeine)</div>
+                <div class="rotating-message" lang="en">Lost in the code matrix... Send help (and coffee)!</div>
+            </div>
+            <!-- Search Container -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        id="searchInput" 
+                        placeholder="$ search the codebase..."
+                        aria-label="Search the site for posts and content"
+                        tabindex="0"
+                    >
+                    <button 
+                        class="search-btn" 
+                        id="searchBtn"
+                        title="Search"
+                        aria-label="perform search"
+                        tabindex="0"
+                        interestFor="searchInput"
+                        >
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div 
+                    class="search-results" 
+                    id="searchResults"
+                    aria-live="polite"
+                    aria-atomic="true"
+                ></div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div 
+                class="action-buttons" 
+                role="navigation" 
+                aria-label="error page actions"
+                >
+                <a 
+                    href="/" 
+                    role="link"
+                    class="btn btn-primary"
+                    aria-label="return to home page"
+                    tabindex="0"
+                    autofocus
+                    command="home"
+                    type="button"
+                    >
+                    <i class="fas fa-home"></i>
+                    {{ T "returnToBase"}}
+                    <span aria-atomic="true" aria-label="this item has autofocus">⏎</span>
+                </a>
+                <button 
+                    class="btn btn-secondary" 
+                    id="randomPostBtn"
+                    role="link"
+                    aria-label="go to a random post"
+                    tabindex="0"
+                    lang="en"
+                    type="button"
+                    >
+                    <i class="fas fa-random"></i>
+                    Random Post
+                </button>
+            </div>
+
+            <!-- Git Log Section -->
+            <div class="git-log-section" role="main" aria-label="recent posts log">
+                <div class="git-log-header">
+                    <i class="fab fa-git-alt"></i>
+                    git log --oneline --recent
+                </div>
+                <div class="git-log-content" id="gitLogContent">
+                    <div class="git-commit">
+                        <span 
+                            class="commit-hash"
+                            aria-hidden="true"
+                            >
+                            a1b2c3d
+                        </span>
+                        <div class="commit-message">Loading recent commits...</div>
+                        <span 
+                            class="commit-date"
+                            aria-hidden="true"
+                            >
+                            just now
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Console easter egg
+        console.log(`
+        ☕ 404: Coffee Break Gone Wrong ☕
+
+        Well, well, well... looks like you found the console!
+
+        Here are some secret shortcuts:
+        - Press '/' to focus the search box
+        - Press 'Escape' to close search results
+        - The matrix rain is made of real code characters!
+
+        Built with love, coffee, and way too many glitch effects.
+        Now get back to coding! ✨
+        `);
+    </script>
+</body>
+</html>
